@@ -1,0 +1,15 @@
+/.lake/
+/.lean-check.*/
+/AGENTS.md
+/LITERATURE.md
+/REVIEW.md
+/.private/
+.DS_Store
+*.olean
+*.ilean
+/paper/*.aux
+/paper/*.fdb_latexmk
+/paper/*.fls
+/paper/*.log
+/paper/*.out
+/paper/*.synctex.gz

@@ -1,0 +1,184 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Pivot rounding for tournament arrangements},
+  pdfauthor={K\"oksal Berkay Denkta\c{s}}
+}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}[1]{\mathbf 1_{\{#1\}}}
+\newcommand{\dd}{\mathsf d}
+
+\title[Pivot rounding for tournament arrangements]{Pivot rounding for tournament arrangements}
+\author[K. B. Denkta\c{s}]{K\"oksal Berkay Denkta\c{s}}
+\thanks{ORCID: \href{https://orcid.org/0009-0008-9261-1007}{0009-0008-9261-1007}}
+\date{December 17, 2026}
+\subjclass[2020]{05C20, 05C47, 90C27}
+\keywords{Tournament arrangement, linear arrangement, pivot rounding, convex hull, Gram matrix}
+
+\begin{document}
+\begin{abstract}
+Given a tournament and nonnegative weights on vertex pairs, I prove that some linear order has at most the tournament's weighted arrangement cost, answering a conjecture of Pelsmajer, Schaefer, and \v{S}tefankovi\v{c}. The proof gives an exact formula for the mean change in the Hamming distance between any two rows of the tournament matrix under a uniformly chosen pivot. Iterating this bound gives a single distribution on linear orders that controls all pair distances in expectation. It also answers their matrix conjecture: for every real skew-symmetric matrix with entries in $[-1,1]$, a convex combination of Gram matrices of linear orders dominates its Gram matrix entrywise.
+\end{abstract}
+\maketitle
+
+\section{Two arrangement problems}
+
+In a linear arrangement of a graph, each vertex is assigned a distinct position from $1$ to $n$, and each edge costs the distance between its endpoints. A tournament replaces the order by a direction on each vertex pair, allowing cycles. For a tournament $T$ on $V$, write $T_{uv}=1$ if $u\to v$ and $0$ otherwise, including $T_{uu}=0$. Charge a pair the Hamming distance between its rows,
+\begin{equation}\label{eq:distance}
+  \dd_T(u,v)=\sum_{x\in V}\ind{T_{ux}\ne T_{vx}}.
+\end{equation}
+For distinct $u,v$, the columns $u$ and $v$ contribute one between them. Outside those two columns, the rows differ exactly at the middle vertices of directed two-step paths between $u$ and $v$, in either direction. This gives the charge used by Pelsmajer, Schaefer, and \v{S}tefankovi\v{c} in their study of crossings in graphs with prescribed rotation systems \cite{PSS}. If $T$ comes from an order $\pi$ by orienting every arc from earlier to later, these middle vertices are precisely the vertices between $u$ and $v$. Thus $\dd_T(u,v)=|\pi(u)-\pi(v)|$, also when $u=v$.
+
+The July 2009 preprint of Pelsmajer, Schaefer, and \v{S}tefankovi\v{c} \cite{PSSpre} asks whether allowing tournaments can lower the minimum cost on any graph. They prove equality for complete graphs \cite[Lemma~6.2]{PSS}, and Lazarus, Payne, and Richburg treat further classes, including paths, stars, and cycles \cite{LPR}.
+
+I prove equality for arbitrary nonnegative real pair weights. The pivot used below splits vertices into those that beat the pivot and those it beats. Pairing the two ways of pivoting on one column and measuring the other gives an exact formula for the loss in distance.
+
+\begin{theorem}\label{thm:weighted}
+Let $V$ be finite, and let $w_{uv}\geq 0$ be a real weight for each ordered pair. For every tournament $T$ on $V$ there is a bijection $\pi:V\to\{1,\ldots,|V|\}$ such that
+\[
+  \sum_{u,v\in V} w_{uv}\,|\pi(u)-\pi(v)|
+  \ \leq\ \sum_{u,v\in V} w_{uv}\,\dd_T(u,v).
+\]
+In particular, minimum tournament arrangement and minimum linear arrangement have identical optimal values and give identical answers at every threshold.
+\end{theorem}
+
+An undirected edge of weight $w$ contributes $w/2$ to each of its two ordered pairs. This includes simple graphs and multigraphs, and gives Conjecture~6.1 of \cite{PSS}. The original tournament decision problem is NP-complete \cite[Theorem~6.3]{PSS}. The proof below rounds a supplied tournament.
+
+\section{The pivot identity}
+
+Fix a vertex $p$. Keep all arcs within the in-neighbors of $p$ and within its out-neighbors, and orient the arcs between the two groups from the in-neighbors to the out-neighbors. Leave the arcs incident with $p$ alone. The result is a tournament $T^p$ with the three blocks
+\[
+  \{u:u\to p\}\,,\qquad \{p\}\,,\qquad \{u:p\to u\}
+\]
+in that order. Ailon, Charikar, and Newman use this partition in KwikSort to bound feedback-arc cost \cite[Section~3]{ACN}. Here its effect is measured on every pair of rows. Use the binary function
+\[
+  M(a,b,c)=
+  \begin{cases}
+  c,&a=b,\\
+  a,&a\ne b,
+  \end{cases}
+  \qquad
+  T^p_{ux}=M(T_{up},T_{xp},T_{ux}).
+\]
+In column $p$ this returns $T_{up}$. In row $p$ it returns $0$ if $x\to p$ and the original entry otherwise, so the formula preserves the arcs incident with $p$ and the zero diagonal.
+
+For a fixed pair $u,v$, write $c_{uv}$ for the number of columns of type $(1,0)$ and $d_{uv}$ for the number of type $(0,1)$, reading row $u$ before row $v$. Both counts include the endpoint columns.
+
+\begin{lemma}[Pivot averaging]\label{lem:average}
+For every pair $u,v$ in a tournament on $n$ vertices,
+\[
+   \sum_{p\in V}\dd_{T^p}(u,v)
+   =n\,\dd_T(u,v)-2c_{uv}d_{uv}.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $s(x)=\ind{T_{ux}\ne T_{vx}}$ and let $s^p(x)$ be the corresponding indicator after pivoting at $p$. For each unordered pair of distinct columns $\{p,x\}$, compare $s(p)+s(x)$ with $s^p(x)+s^x(p)$.
+
+In one row, let $a$ and $c$ be the bits in columns $p$ and $x$, and set $e=T_{xp}$. The two new bits, one from each pivot, are $M(a,e,c)$ and $M(c,1-e,a)$. If $e=0$, they are $\max(a,c)$ and $\min(a,c)$ in that order. If $e=1$, the order is reversed. Thus the two rows each have their bits sorted in the same direction. Their new Hamming distance is the absolute difference of their numbers of ones.
+
+Writing $b,d$ for the original bits of row $v$, the combined loss is therefore
+\[
+  |a-b|+|c-d|-\bigl|(a-b)+(c-d)\bigr|.
+\]
+The loss is $2$ if one column is of type $(1,0)$ and the other of type $(0,1)$. It is zero otherwise. There are $c_{uv}d_{uv}$ unordered pairs of the first kind. Each term $s(x)-s^p(x)$ with $p\ne x$ is counted once, and the term with $p=x$ is zero because column $p$ is unchanged. Summing gives the formula.
+\end{proof}
+
+\section{From tournaments to orders}
+
+Call a pivot \emph{active} if it lies on a directed triangle. A pivot is a no-op precisely when it is inactive: the only arcs that can flip go from an out-neighbor of $p$ to an in-neighbor of $p$, and such an arc closes a directed triangle through $p$. No directed triangle is created by a pivot, because a directed cycle cannot run across its totally ordered blocks. An active pivot therefore strictly reduces the number of directed triangles.
+
+\begin{proof}[Proof of Theorem~\ref{thm:weighted}]
+Multiply Lemma~\ref{lem:average} by $w_{uv}$ and sum over ordered pairs. The average cost after a pivot does not exceed the initial cost. Omitting inactive pivots keeps this bound: each omitted pivot has the initial cost.
+
+While there is an active pivot, choose one that does not increase the cost. The number of directed triangles decreases, so the process terminates. A tournament with no directed triangle is transitive: arcs $u\to v$ and $v\to x$ force $u\to x$. Thus it defines a linear order, whose cost is given by \eqref{eq:distance}. Conversely, every linear order is an admissible tournament of equal cost.
+\end{proof}
+
+\begin{corollary}\label{cor:mixture}
+For every tournament $T$ there is a finite probability distribution on linear orders $\pi$ for which
+\[
+    \E\,|\pi(u)-\pi(v)|\ \leq\ \dd_T(u,v)
+    \qquad\text{for all }u,v.
+\]
+\end{corollary}
+
+\begin{proof}
+Choose an active pivot uniformly whenever there is one. Lemma~\ref{lem:average} and the no-op property show that the conditional expectation of each individual pair distance does not increase. The number of directed triangles drops at every step. Induction on that number yields the assertion for the resulting distribution on terminal orders.
+\end{proof}
+
+For a directed triangle, every pair starts at distance two. Pivoting on the third vertex leaves the two vertices at distance two in the new order. Pivoting on either endpoint puts them at distance one, so each pair has mean distance $4/3$.
+
+\section{The skew-matrix conjecture}
+
+For a tournament $T$ define its signed matrix $S(T)$ by replacing the off-diagonal entries $1,0$ with $1,-1$ and retaining zeros on the diagonal. If $u\ne v$, the two endpoint columns contribute zero to its row inner product, and an unequal off-diagonal column changes a contribution from $1$ to $-1$. Consequently,
+\begin{equation}\label{eq:gram}
+  (S(T)S(T)^{\mathsf T})_{uv}
+    = n-2\,\dd_T(u,v) \quad (u\ne v),
+  \qquad
+  (S(T)S(T)^{\mathsf T})_{uu}=n-1.
+\end{equation}
+
+\begin{theorem}\label{thm:matrix}
+Let $A$ be the $n\times n$ skew-symmetric matrix with $A_{ij}=-1$ for $i<j$. Put $B=AA^{\mathsf T}$ and let $\mathcal C=\conv\{PBP^{\mathsf T}:P\text{ a permutation matrix}\}$. For every real skew-symmetric $D$ with entries in $[-1,1]$ there is an entrywise nonnegative matrix $F$ such that
+\[
+            DD^{\mathsf T}+F\in\mathcal C.
+\]
+\end{theorem}
+
+\begin{proof}
+If all off-diagonal entries of $D$ are $\pm 1$, then $D=S(T)$ for some tournament. For an order $\pi$, the signed tournament matrix is a permutation conjugate of $-A$, so its Gram matrix is a permutation conjugate of $B$. Use the distribution from Corollary~\ref{cor:mixture}. Decreasing a pair's expected distance increases its expected Gram entry by \eqref{eq:gram}, and the diagonal stays at $n-1$. The average of these order Gram matrices therefore lies in $\mathcal C$ and dominates $DD^{\mathsf T}$ entrywise.
+
+For general $D$, take one unordered pair $\{a,b\}$ with $D_{ab}$ not yet equal to a sign. Let $D^+$ and $D^-$ replace $D_{ab}$ by $1$ and $-1$, respectively, while maintaining skew-symmetry, and let $\theta=(1+D_{ab})/2$. The changed entries have different column indices, so for $i\ne j$ each term $D_{ix}D_{jx}$ is affine in $D_{ab}$. Its weighted average is unchanged because $\theta\cdot 1+(1-\theta)(-1)=D_{ab}$. On the diagonal, any affected square grows from $D_{ab}^2$ to $1$. This proves the entrywise inequality
+\[
+  DD^{\mathsf T}\ \leq\
+    \theta D^+(D^+)^{\mathsf T}
+    +(1-\theta)D^-(D^-)^{\mathsf T}.
+\]
+Both new matrices have fewer unordered pairs with entries different from signs. Induction and convexity of $\mathcal C$ give a matrix in $\mathcal C$ that dominates the weighted average and hence $DD^{\mathsf T}$. Subtracting $DD^{\mathsf T}$ gives the required $F$.
+\end{proof}
+
+Theorem~\ref{thm:matrix} is Conjecture~6.4 in \cite{PSS}. Proposition~6.5 of that paper relates the conjectures via multigraphs and separation. Here the distribution of terminal orders gives the convex combination for sign matrices, and the last rounding step extends it to real entries.
+
+\section*{Formal verification}
+
+The accompanying Lean 4.36.0 files verify the pivot identity, the weighted rounding theorem, the graph threshold equivalence, and the skew-matrix theorem. They verify the simultaneous comparison in Corollary~\ref{cor:mixture} in its equivalent signed Gram form. The source package lists the checked declarations and their axiom dependencies.
+
+\section*{AI usage declaration}
+I used GPT 6.3 Astra for literature searches, proof development, Lean formalization, and manuscript drafting.
+
+\begin{thebibliography}{9}
+
+\bibitem{ACN}
+N.~Ailon, M.~Charikar, and A.~Newman,
+Aggregating Inconsistent Information: Ranking and Clustering,
+\emph{J. ACM} \textbf{55} (2008), Article 23.
+\href{https://doi.org/10.1145/1411509.1411513}{DOI}; \href{https://doi.org/10.1145/1060590.1060692}{conference precursor}.
+
+\bibitem{LPR}
+T.~Lazarus, A.~Payne, and A.~Richburg,
+\emph{Analyzing the Cost of Graphs Relative to Tournaments},
+manuscript, July 19, 2012.
+\href{https://www.academia.edu/117635839/Analyzing_the_Cost_of_Graphs_Relative_to_Tournaments}{Public copy}.
+
+\bibitem{PSSpre}
+M.~J. Pelsmajer, M.~Schaefer, and D.~\v{S}tefankovi\v{c},
+\emph{Crossing Numbers of Graphs with Rotation Systems},
+preprint dated July 1, 2009, \S6.1.
+\href{https://ovid.cs.depaul.edu/documents/rotcross.pdf#page=20}{Author's copy}.
+
+\bibitem{PSS}
+M.~J. Pelsmajer, M.~Schaefer, and D.~\v{S}tefankovi\v{c},
+Crossing Numbers of Graphs with Rotation Systems,
+\emph{Algorithmica} \textbf{60} (2011), 679--702.
+\href{https://doi.org/10.1007/s00453-009-9343-y}{DOI}.
+
+\end{thebibliography}
+
+\end{document}

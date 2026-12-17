@@ -1,0 +1,14 @@
+import TournamentTheorems
+
+#print axioms TournamentArrangement.exchange
+#print axioms TournamentArrangement.averaging_identity
+#print axioms TournamentArrangement.exists_transitive_tournament_le
+#print axioms TournamentArrangement.exists_linear_arrangement_le
+#print axioms TournamentArrangement.tournament_linear_threshold_equivalence
+#print axioms TournamentArrangement.algorithmica_conjecture_6_1
+#print axioms TournamentArrangement.mem_belowHull_of_pivot_average
+#print axioms TournamentArrangement.gram_signed_offDiag
+#print axioms TournamentArrangement.gram_tournament_mem_belowHull
+#print axioms TournamentArrangement.gram_admissible_mem_belowHull
+#print axioms TournamentArrangement.conjecture_6_4
+#print axioms TournamentArrangement.algorithmica_conjecture_6_4

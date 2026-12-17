@@ -1,0 +1,14 @@
+'TournamentArrangement.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TournamentArrangement.averaging_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TournamentArrangement.exists_transitive_tournament_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TournamentArrangement.exists_linear_arrangement_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TournamentArrangement.tournament_linear_threshold_equivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TournamentArrangement.algorithmica_conjecture_6_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TournamentArrangement.mem_belowHull_of_pivot_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TournamentArrangement.gram_signed_offDiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TournamentArrangement.gram_tournament_mem_belowHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TournamentArrangement.gram_admissible_mem_belowHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TournamentArrangement.conjecture_6_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TournamentArrangement.algorithmica_conjecture_6_4' depends on axioms: [propext, Classical.choice, Quot.sound]
